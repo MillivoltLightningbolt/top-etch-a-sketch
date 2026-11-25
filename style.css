@@ -1,0 +1,26 @@
+body {
+  background-color: #111111;
+}
+
+#container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.row {
+  width: 10px;
+  height: 10px;
+}
+
+.ui {
+  display: flex;
+  justify-content: center;
+}
+
+.title {
+  color: #aaaaaa;
+  text-align: center;
+  font-size: 64px;
+  margin: 48px;
+}
