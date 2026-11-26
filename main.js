@@ -1,8 +1,5 @@
-const NUMBER_ROWS = 32;
-const NUMBER_COLUMNS = NUMBER_ROWS;
-
-let FILL_COLOR = "white";
-const BACKGROUND_COLOR = "#555555";
+const SIDE_LENGTH = 32;
+const TILE_BACKGROUND_COLOR = "#555555";
 
 const container = document.querySelector("#container");
 const resizeBtn = document.querySelector("#resize-btn");
@@ -10,10 +7,17 @@ const resetBtn = document.querySelector("#reset-btn");
 const modeBtn = document.querySelector("#color-mode");
 const modeDisplay = document.querySelector("#display-mode");
 
-const MODE_NORMAL = "white";
-const MODE_COLOR = "random";
+const MODE_WHITE = "white";
+const MODE_RANDOM = "random";
+const MODE_DARKENING = "darkening";
 
-let MODE = MODE_NORMAL;
+const MODES = [
+  MODE_WHITE,
+  MODE_RANDOM,
+  MODE_DARKENING,
+];
+
+let indexOfCurrentMode = 0;
 
 container.addEventListener("mouseover", (event) => {
   fillTile(event.target);
@@ -24,21 +28,27 @@ resizeBtn.addEventListener("click", resizeBoard)
 resetBtn.addEventListener("click", resetBackground);
 
 modeBtn.addEventListener("click", () => {
-  MODE = (MODE === MODE_NORMAL) ? MODE_COLOR : MODE_NORMAL;
-  modeDisplay.textContent = "Color: " + MODE;
+  indexOfCurrentMode = (indexOfCurrentMode + 1) % MODES.length;
+  modeDisplay.textContent = "Color: " + MODES[indexOfCurrentMode];
 })
 
 function fillTile(target) {
-  switch (MODE) {
-    case MODE_NORMAL:
-      FILL_COLOR = "white";
+  let fillColor;
+
+  switch (MODES[indexOfCurrentMode]) {
+    case MODE_WHITE:
+      fillColor = "rgb(255, 255, 255)"; // rgb format required for darkening (see computeDarkerColor)
       break;
-    case MODE_COLOR:
-      FILL_COLOR = getRandomHexColor();
+    case MODE_RANDOM:
+      fillColor = getRandomHexColor();
+      break;
+    case MODE_DARKENING:
+      let newRGB = computeDarkerColor(target.style.backgroundColor);
+      target.style.backgroundColor = newRGB;
       break;
   }
   if (target === container) return; // don't draw outside of the tiles
-  target.style.backgroundColor = FILL_COLOR;
+  target.style.backgroundColor = fillColor;
 }
 
 function resizeBoard() {
@@ -48,7 +58,7 @@ function resizeBoard() {
   createDrawingBoard(size, size);
 }
 
-function createDrawingBoard(nrRows=NUMBER_ROWS, nrCols=NUMBER_COLUMNS) {
+function createDrawingBoard(nrRows=SIDE_LENGTH, nrCols=SIDE_LENGTH) {
   container.replaceChildren();  // clear out any previous display
   for (let col = 0; col < nrCols; col++) {
     let colDiv = document.createElement("div");
@@ -81,7 +91,7 @@ function resetBackground() {
   container
     .querySelectorAll(".row")
     .forEach((row) => {
-      row.style.backgroundColor = BACKGROUND_COLOR;
+      row.style.backgroundColor = TILE_BACKGROUND_COLOR;
     })
 }
 
@@ -89,6 +99,19 @@ function getRandomHexColor() {
   return "#" + Math.floor((0xffffff * Math.random()))
     .toString(16)
     .padStart(6, "0");
+}
+
+function computeDarkerColor(color) {
+  let rgbValues = color
+    .slice(4, -1)
+    .split(", ");
+
+  rgbValues = rgbValues
+    .map(Number)
+    .map((value) => Math.max(0, value - 25))
+    .join(", ");
+
+  return "rgb(" + rgbValues + ")";
 }
 
 createDrawingBoard();
