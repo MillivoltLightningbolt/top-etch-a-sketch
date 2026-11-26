@@ -86,7 +86,9 @@ function resetBackground() {
 }
 
 function getRandomHexColor() {
-  return "#" + Math.floor((0xffffff * Math.random())).toString(16);
+  return "#" + Math.floor((0xffffff * Math.random()))
+    .toString(16)
+    .padStart(6, "0");
 }
 
 createDrawingBoard();
