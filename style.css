@@ -24,3 +24,19 @@ body {
   font-size: 64px;
   margin: 48px;
 }
+
+#information {
+  /* text-align: center; */
+  /* padding-left: 3rem; */
+  display: flex;
+  justify-content: center;
+}
+
+#display-mode {
+  width: 160px;
+  padding: 3rem;
+  color: white;
+  white-space: nowrap;
+  font-size: 2rem;
+  text-align: left;
+}

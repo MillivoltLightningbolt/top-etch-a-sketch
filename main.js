@@ -1,12 +1,19 @@
 const NUMBER_ROWS = 32;
 const NUMBER_COLUMNS = NUMBER_ROWS;
 
-const FILL_COLOR = "white";
+let FILL_COLOR = "white";
 const BACKGROUND_COLOR = "#555555";
 
 const container = document.querySelector("#container");
 const resizeBtn = document.querySelector("#resize-btn");
 const resetBtn = document.querySelector("#reset-btn");
+const modeBtn = document.querySelector("#color-mode");
+const modeDisplay = document.querySelector("#display-mode");
+
+const MODE_NORMAL = "white";
+const MODE_COLOR = "random";
+
+let MODE = MODE_NORMAL;
 
 container.addEventListener("mouseover", (event) => {
   fillTile(event.target);
@@ -16,8 +23,20 @@ resizeBtn.addEventListener("click", resizeBoard)
 
 resetBtn.addEventListener("click", resetBackground);
 
+modeBtn.addEventListener("click", () => {
+  MODE = (MODE === MODE_NORMAL) ? MODE_COLOR : MODE_NORMAL;
+  modeDisplay.textContent = "Color: " + MODE;
+})
 
 function fillTile(target) {
+  switch (MODE) {
+    case MODE_NORMAL:
+      FILL_COLOR = "white";
+      break;
+    case MODE_COLOR:
+      FILL_COLOR = getRandomHexColor();
+      break;
+  }
   if (target === container) return; // don't draw outside of the tiles
   target.style.backgroundColor = FILL_COLOR;
 }
@@ -64,6 +83,10 @@ function resetBackground() {
     .forEach((row) => {
       row.style.backgroundColor = BACKGROUND_COLOR;
     })
+}
+
+function getRandomHexColor() {
+  return "#" + Math.floor((0xffffff * Math.random())).toString(16);
 }
 
 createDrawingBoard();
