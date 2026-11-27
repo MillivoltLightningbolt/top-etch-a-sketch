@@ -81,8 +81,10 @@ function promptUserForSize() {
 
   if (isNaN(newSize)) {
     alert("Not a valid number!");
+    return null;
   } else if (newSize <= 0 || newSize > 100) {
     alert(`The new size has to be greater than 0 and at most 100, got: ${newSize}`);
+    return null;
   }
   return newSize;
 }
